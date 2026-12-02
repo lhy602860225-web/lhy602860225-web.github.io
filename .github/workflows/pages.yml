@@ -22,10 +22,10 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Download and verify static website
         env:
-          BUILD_URL: https://github.com/${{ github.repository }}/releases/download/atlas-build-v4/atlas-site-v4.zip
+          BUILD_URL: https://github.com/${{ github.repository }}/releases/download/atlas-build-v5/atlas-site-v5.zip
         run: |
           curl --fail --location --silent --show-error --retry 3 --output site.zip "$BUILD_URL"
-          sha256sum --check <<< 'd0d018b79611951e43da27b03fc1adabc69618f10f6a7b82c1eca0000f391203  site.zip'
+          sha256sum --check <<< 'a559ed5105780093471c9e2bc34e8d628adc8fa6909022d997826eb4c2d2c09d  site.zip'
           unzip -q site.zip -d site
       - uses: actions/upload-pages-artifact@v4
         with:
